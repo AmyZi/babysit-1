@@ -44,7 +44,7 @@ export default function SitterPanel({ onDone }: { onDone: (d: Done) => void }) {
             <input id="s-phone" type="tel" className="input" placeholder="Optional" autoComplete="tel" value={data.phone} onChange={(e) => set("phone", e.target.value)} />
           </Field>
           <Field label="City / area" required htmlFor="s-area" error={errors.area}>
-            <input id="s-area" className="input" placeholder="e.g. Stockholm - Södermalm" value={data.area} onChange={(e) => set("area", e.target.value)} />
+            <input id="s-area" className="input" placeholder="e.g. Gothenburg - Majorna" value={data.area} onChange={(e) => set("area", e.target.value)} />
           </Field>
         </div>
         <Field label="Years of babysitting/childcare experience">
