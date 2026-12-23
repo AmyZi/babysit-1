@@ -50,6 +50,7 @@ export default function ParentPanel({ onDone }: { onDone: (d: Done) => void }) {
               </span>
               <span className="mt-1 block font-serif text-3xl">{fmt(p.net)} kr<span className="text-base font-sans text-ink/60"> / mo</span></span>
               <span className="block text-xs text-ink/60">{site.rutNote} · {fmt(p.gross)} kr gross</span>
+              {p.id === "pod" && <span className="mt-1 block text-xs text-ink/70">{fmt(site.podDetails.netPerFamily)} kr / family · {fmt(site.podDetails.grossPerFamily)} kr gross / family</span>}
               <span className="mt-3 block text-sm text-ink/80">{p.blurb}</span>
             </button>
           );
@@ -57,6 +58,10 @@ export default function ParentPanel({ onDone }: { onDone: (d: Done) => void }) {
       </div>
       <p className="mt-3 text-center text-sm text-ink/70">{site.pricingCaption}</p>
 
+      <div className="mt-4 rounded-2xl bg-sand p-4 text-sm text-ink/80">
+        <p>{site.podDetails.rotation}</p>
+        <p className="mt-2">{site.podDetails.rut}</p>
+      </div>
       <form onSubmit={f.submit} noValidate className="mt-8 space-y-6">
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={data.website} onChange={(e) => set("website", e.target.value)} />
         <div className="grid gap-4 sm:grid-cols-2">
@@ -68,12 +73,12 @@ export default function ParentPanel({ onDone }: { onDone: (d: Done) => void }) {
           </Field>
         </div>
         <Field label="Postal code / neighborhood" required htmlFor="p-area" error={errors.area}>
-          <input id="p-area" className="input" placeholder="e.g. Stockholm - Södermalm, Vasastan" value={data.area} onChange={(e) => set("area", e.target.value)} />
+          <input id="p-area" className="input" placeholder="e.g. Gothenburg - Majorna, Linné" value={data.area} onChange={(e) => set("area", e.target.value)} />
         </Field>
         <Field label="Which plan fits your budget and needs?" required error={errors.plan}>
           <Pills value={data.plan} onChange={(v) => set("plan", v)} options={planOptions} />
         </Field>
-        <Field label="Would you be open to sharing a trusted sitter/sleepover with 2 other vetted families in your neighborhood to keep costs low?" required error={errors.podInterest}>
+        <Field label="Would you be open to sharing a trusted sitter/sleepover with one other local family in your neighborhood to keep costs low?" required error={errors.podInterest}>
           <Pills value={data.podInterest} onChange={(v) => set("podInterest", v)} options={[
             { value: "yes", label: "Yes, love the idea" }, { value: "maybe", label: "Maybe, if I meet them first" }, { value: "no", label: "No, 1-on-1 only" },
           ]} />

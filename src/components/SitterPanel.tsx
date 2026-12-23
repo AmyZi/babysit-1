@@ -26,6 +26,7 @@ export default function SitterPanel({ onDone }: { onDone: (d: Done) => void }) {
     <div className="animate-fadeUp">
       <div className="rounded-2xl border border-sage bg-sage-soft/60 p-6 text-center">
         <p className="font-serif text-4xl">{site.sitter.payMin}–{site.sitter.payMax} SEK<span className="text-lg font-sans text-ink/60">/hr</span></p>
+        <p className="mt-1 text-sm text-ink/80">{site.sitter.nightPay} kr/hr at night</p>
         <p className="mt-1 text-sm text-ink/80">{site.sitter.perks}</p>
         <p className="mx-auto mt-3 max-w-lg text-sm text-ink/80">{site.sitter.pitch}</p>
       </div>
@@ -43,7 +44,7 @@ export default function SitterPanel({ onDone }: { onDone: (d: Done) => void }) {
             <input id="s-phone" type="tel" className="input" placeholder="Optional" autoComplete="tel" value={data.phone} onChange={(e) => set("phone", e.target.value)} />
           </Field>
           <Field label="City / area" required htmlFor="s-area" error={errors.area}>
-            <input id="s-area" className="input" placeholder="e.g. Stockholm - Södermalm" value={data.area} onChange={(e) => set("area", e.target.value)} />
+            <input id="s-area" className="input" placeholder="e.g. Gothenburg - Majorna" value={data.area} onChange={(e) => set("area", e.target.value)} />
           </Field>
         </div>
         <Field label="Years of babysitting/childcare experience">
@@ -58,7 +59,7 @@ export default function SitterPanel({ onDone }: { onDone: (d: Done) => void }) {
         <Field label="How many hours per week would you ideally like to work?">
           <Pills value={data.hours} onChange={(v) => set("hours", v)} options={opts(["5–10", "10–20", "20–30", "30+ hrs/week"])} />
         </Field>
-        <Field label="Are you open to caring for 2–3 neighborhood kids together (Sleepover Pod) for guaranteed hourly pay + benefits?" required error={errors.podInterest}>
+        <Field label="Are you open to caring for two local families in an alternating-home Sleepover Pod for hourly pay and benefits?" required error={errors.podInterest}>
           <Pills value={data.podInterest} onChange={(v) => set("podInterest", v)} options={[
             { value: "yes", label: "Yes, interested" }, { value: "depends", label: "Depends on exact hours/pay" }, { value: "no", label: "Prefer 1-on-1 only" },
           ]} />
