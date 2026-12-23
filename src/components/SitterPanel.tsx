@@ -54,12 +54,12 @@ export default function SitterPanel({ onDone }: { onDone: (d: Done) => void }) {
           <Checks value={data.skills} onChange={(v) => set("skills", v)} options={opts(["First Aid / CPR (Barn-HLR)", "Type 1 Diabetes / CGM", "Severe Allergies / EpiPen", "Asthma / Epilepsy Care", "NPF (ADHD / Autism)", "TAKK / Sign Language (AKK)", "Physical Disability / LSS", "Infant Care (0–12 mo)", "Driver's license", "Swedish", "English"])} />
         </Field>
         <Field label="Preferred shifts">
-          <Checks value={data.shifts} onChange={(v) => set("shifts", v)} options={opts(["Weekday afternoons", "Evenings", "Overnight / Sleepover pods", "Weekends"])} />
+          <Checks value={data.shifts} onChange={(v) => set("shifts", v)} options={opts(["Weekday afternoons", "Evenings", "Overnight / Kin Pods", "Weekends"])} />
         </Field>
         <Field label="How many hours per week would you ideally like to work?">
           <Pills value={data.hours} onChange={(v) => set("hours", v)} options={opts(["5–10", "10–20", "20–30", "30+ hrs/week"])} />
         </Field>
-        <Field label="Are you open to caring for two local families in an alternating-home Sleepover Pod for hourly pay and benefits?" required error={errors.podInterest}>
+        <Field label="Are you open to caring for two local families in an alternating-home Kin Pod for hourly pay and benefits?" required error={errors.podInterest}>
           <Pills value={data.podInterest} onChange={(v) => set("podInterest", v)} options={[
             { value: "yes", label: "Yes, interested" }, { value: "depends", label: "Depends on exact hours/pay" }, { value: "no", label: "Prefer 1-on-1 only" },
           ]} />

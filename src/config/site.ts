@@ -8,7 +8,7 @@ export const site = {
   hero: {
     badge: "Launching in Gothenburg · Expanding Globally",
     h1: "Subscription childcare built to give parents a real break.",
-    sub: "Monthly childcare from 750 kr per family after RUT with a shared Sleepover Pod. Choose individual flexible care or rotate hosting with a local family and one vetted, employed sitter.",
+    sub: "Monthly childcare from 750 kr per family after RUT with a shared Kin Pod. Choose individual flexible care or rotate hosting with a local family and one vetted, employed sitter.",
   },
   rutNote: "after 50% RUT deduction",
   billingNote: "Subscription-based childcare, billed automatically every month. Pause or cancel anytime before your next billing cycle.",
@@ -16,8 +16,8 @@ export const site = {
   plans: [
     {
       id: "pod",
-      name: "Sleepover Pod",
-      shortLabel: "Sleepover Pod",
+      name: "Kin Pod",
+      shortLabel: "Kin Pod",
       net: 1500,
       gross: 3000,
       badge: "Best Value — Split with a neighbor",
@@ -79,12 +79,12 @@ export const site = {
     perks:
       "Flexible part-time hourly shifts + 12% vacation pay (semesterersättning), liability insurance & a real employment contract.",
     pitch:
-      "Pick the shifts that fit your schedule—evenings, weekends, or sleepover pods. No chasing clients, no invoicing headaches.",
+      "Pick the shifts that fit your schedule—evenings, weekends, or Kin Pods. No chasing clients, no invoicing headaches.",
   },
   steps: [
     {
       title: "Pick a Monthly Plan",
-      body: "The Sleepover Pod starts at 750 kr per family per month after RUT, or 1,500 kr for the pod. Solo Flexible and Family Plus offer individual monthly coverage.",
+      body: "The Kin Pod starts at 750 kr per family per month after RUT, or 1,500 kr for the pod. Solo Flexible and Family Plus offer individual monthly coverage.",
     },
     {
       title: "Match With Your Local Sitter",
