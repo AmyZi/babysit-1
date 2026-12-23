@@ -73,7 +73,7 @@ export default function ParentPanel({ onDone }: { onDone: (d: Done) => void }) {
           </Field>
         </div>
         <Field label="Postal code / neighborhood" required htmlFor="p-area" error={errors.area}>
-          <input id="p-area" className="input" placeholder="e.g. Stockholm - Södermalm, Vasastan" value={data.area} onChange={(e) => set("area", e.target.value)} />
+          <input id="p-area" className="input" placeholder="e.g. Gothenburg - Majorna, Linné" value={data.area} onChange={(e) => set("area", e.target.value)} />
         </Field>
         <Field label="Which plan fits your budget and needs?" required error={errors.plan}>
           <Pills value={data.plan} onChange={(v) => set("plan", v)} options={planOptions} />
