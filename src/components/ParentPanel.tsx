@@ -25,6 +25,11 @@ export default function ParentPanel({ onDone }: { onDone: (d: Done) => void }) {
   const { data, set, errors } = f;
   return (
     <div className="animate-fadeUp">
+      <div id="pricing" className="mb-5 text-center">
+        <h2 className="font-serif text-3xl">Monthly subscriptions</h2>
+        <p className="mt-2 text-sm text-ink/80">{site.billingNote}</p>
+        <p className="mt-2 text-sm text-ink/70">{site.pricingNote}</p>
+      </div>
       <div role="radiogroup" aria-label="Choose a plan" className="grid gap-3 md:grid-cols-3">
         {site.plans.map((p) => {
           const on = data.plan === p.id;
@@ -48,10 +53,11 @@ export default function ParentPanel({ onDone }: { onDone: (d: Done) => void }) {
                 <span className="font-semibold">{p.name}</span>
                 {on && <Check size={18} className="text-sage" aria-hidden="true" />}
               </span>
-              <span className="mt-1 block font-serif text-3xl">{fmt(p.net)} kr<span className="text-base font-sans text-ink/60"> / mo</span></span>
-              <span className="block text-xs text-ink/60">{site.rutNote} · {fmt(p.gross)} kr gross</span>
-              {p.id === "pod" && <span className="mt-1 block text-xs text-ink/70">{fmt(site.podDetails.netPerFamily)} kr / family · {fmt(site.podDetails.grossPerFamily)} kr gross / family</span>}
+              <span className="mt-1 block font-serif text-3xl">{fmt(p.id === "pod" ? site.podDetails.netPerFamily : p.net)} kr<span className="text-base font-sans text-ink/60"> / month{p.id === "pod" ? " / family" : ""}</span></span>
+              <span className="block text-xs text-ink/60">{site.rutNote} · {fmt(p.gross)} kr pre-RUT{p.id === "pod" ? " total" : ""} incl. VAT</span>
+              {p.id === "pod" && <span className="mt-1 block text-xs text-ink/70">{fmt(p.net)} kr/month total for 2 families · {fmt(site.podDetails.grossPerFamily)} kr pre-RUT / family</span>}
               <span className="mt-3 block text-sm text-ink/80">{p.blurb}</span>
+              <span className="mt-3 block text-xs text-ink/60">Monthly subscription · automatic billing</span>
             </button>
           );
         })}

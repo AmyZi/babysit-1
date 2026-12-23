@@ -8,9 +8,11 @@ export const site = {
   hero: {
     badge: "Launching in Gothenburg · Expanding Globally",
     h1: "Subscription childcare built to give parents a real break.",
-    sub: "Match with another local family and one vetted, employed sitter. Share flexible off-time and sleepovers, with hosting rotating between both homes.",
+    sub: "Monthly childcare from 750 kr per family after RUT with a shared Sleepover Pod. Choose individual flexible care or rotate hosting with a local family and one vetted, employed sitter.",
   },
   rutNote: "after 50% RUT deduction",
+  billingNote: "Subscription-based childcare, billed automatically every month. Pause or cancel anytime before your next billing cycle.",
+  pricingNote: "Prices are monthly and assume a 50% RUT deduction on eligible labor, subject to your available annual cap and tax relief. Pre-RUT labor prices include VAT.",
   plans: [
     {
       id: "pod",
@@ -18,7 +20,7 @@ export const site = {
       shortLabel: "Sleepover Pod",
       net: 1500,
       gross: 3000,
-      badge: "Most Popular · Single-Parent Friendly",
+      badge: "Best Value — Split with a neighbor",
       blurb:
         "Shared 2-family pod in your neighborhood. Includes 5 hrs of flexible off-time and 2 shared sleepovers/month.",
       highlight: true,
@@ -26,21 +28,21 @@ export const site = {
     {
       id: "solo",
       name: "Solo Flexible",
-      shortLabel: "Solo 20h",
-      net: 1990,
-      gross: 3980,
+      shortLabel: "Solo Flexible",
+      net: 2500,
+      gross: 5000,
       badge: "",
-      blurb: "20 hrs/month of 1-on-1 care in your own home.",
+      blurb: "Individual flexible coverage in your own home. No pod pairing required.",
       highlight: false,
     },
     {
       id: "plus",
       name: "Family Plus",
-      shortLabel: "Family Plus 40h",
-      net: 3790,
-      gross: 7580,
+      shortLabel: "Family Plus",
+      net: 4800,
+      gross: 9600,
       badge: "",
-      blurb: "40 hrs/month of 1-on-1 care for busier schedules.",
+      blurb: "Dedicated, higher-hour individual coverage for busy families.",
       highlight: false,
     },
   ],
@@ -56,7 +58,7 @@ export const site = {
     pillars: [
       {
         title: "Predictable Monthly Breaks",
-        body: "One flat monthly plan for shared sleepovers and flexible off-time. No hunting for sitters or surprise hourly bills.",
+        body: "Choose a flat monthly subscription for shared sleepovers and flexible off-time or individual coverage. Pause or cancel before your next billing cycle.",
       },
       {
         title: "Alternating Neighborhood Pods",
@@ -69,7 +71,7 @@ export const site = {
     ],
   },
   pricingCaption:
-    "Founding Member waitlist pricing. No card required today—final plan terms are confirmed once we match your neighborhood. Cancel anytime.",
+    "Founding Member waitlist pricing. No card required today. Final plan terms are confirmed when we match your neighborhood.",
   sitter: {
     payMin: 120,
     payMax: 130,
@@ -82,7 +84,7 @@ export const site = {
   steps: [
     {
       title: "Pick a Monthly Plan",
-      body: "The Sleepover Pod costs 1,500 kr/month for two families after RUT, or 750 kr per family. Flexible 20h and 40h 1-on-1 plans are also available.",
+      body: "The Sleepover Pod starts at 750 kr per family per month after RUT, or 1,500 kr for the pod. Solo Flexible and Family Plus offer individual monthly coverage.",
     },
     {
       title: "Match With Your Local Sitter",
@@ -98,7 +100,7 @@ export const site = {
       "We are raising our first round. Tell us a bit about you and we will send the deck.",
     points: [
       "Risk-pooled monthly childcare subscriptions with predictable recurring revenue",
-      "Neighborhood pod & flexible hour-bank model designed for high utilization efficiency",
+      "Alternating neighborhood pods and individual subscription tiers designed for efficient utilization",
       "Vetted, employed sitters on time-clock payroll with hourly pay and benefits",
       "Launching in Sweden with a two-home hosting rotation designed to support equal RUT allocation, subject to eligibility",
     ],
